@@ -1,13 +1,15 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><title>mobile check</title>
-<style>body{margin:0;background:#8b95a1;display:flex;justify-content:center}iframe{width:390px;height:2600px;border:0;background:#fff}</style>
+<style>body{margin:0;background:#8b95a1;display:flex;justify-content:center}
+#clip{width:390px;height:900px;overflow:hidden;background:#fff}
+iframe{width:390px;height:2600px;border:0;background:#fff;display:block;margin-top:-1560px}</style>
 </head><body>
-<iframe id="f" src="/freelancer-tax-refund-calculator/?m=1"></iframe>
+<div id="clip"><iframe id="f" src="/freelancer-tax-refund-calculator/?m=2"></iframe></div>
 <script>
 window.addEventListener('load', function(){
   setTimeout(function(){
     var d = document.getElementById('f').contentDocument;
-    document.title = 'w=' + d.documentElement.clientWidth + ' sw=' + d.documentElement.scrollWidth + ' h=' + d.body.scrollHeight;
-  }, 800);
+    document.title = 'w=' + d.documentElement.clientWidth + ' sw=' + d.documentElement.scrollWidth + ' bodyh=' + d.body.scrollHeight;
+  }, 900);
 });
 </script>
 </body></html>
