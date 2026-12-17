@@ -872,7 +872,7 @@
     $('fIndHint').textContent = '업종코드 ' + ind.code + ' · 단순경비율 ' + ind.base + '%'
       + (ind.tier ? ' (4,000만 원 초과분 ' + ind.over + '%)' : '')
       + ' · 기준경비율 ' + ind.std + '%';
-    $('fPrevHint').textContent = '처음 3.3%로 일했거나 직전 연도 수입이 기준(' + wonShort(ind.thr).replace(' 원', '') + ') 미만이면 0으로 두세요. '
+    $('fPrevHint').textContent = '처음 3.3%로 일했거나 직전 연도 수입이 기준(' + wonShort(ind.thr) + ') 미만이면 0으로 두세요. '
       + (r.simpleOK ? '지금은 단순경비율 대상입니다.' : '지금은 기준경비율로 계산합니다.');
     $('fCustomWrap').hidden = $('fInd').value !== 'custom';
     $('fExpWrap').hidden = r.simpleOK;
@@ -922,7 +922,7 @@
     if (r.npsUse > 0) row('국민연금(연금보험료)', '낸 금액 전액 소득공제', '−' + comma(r.npsUse) + '원', 'sub neg');
     if (r.yellowUse > 0) row('노란우산공제', '한도 ' + wonShort(r.yellowLimit) + ' 중 납입분', '−' + comma(r.yellowUse) + '원', 'sub neg');
     row('종합소득과세표준', '사업소득금액 − 소득공제 ' + comma(r.ded) + '원', comma(r.base) + '원');
-    row('산출세액', (r.appliedRate * 100) + '% 구간 적용 (누진공제 반영)', comma(r.tax) + '원');
+    row('산출세액', r.appliedRate + '% 구간 적용 (누진공제 반영)', comma(r.tax) + '원');
     if (r.credits > 0) {
       row('세액공제', '표준세액공제 7만 원'
         + (r.pensionCredit > 0 ? ' + 연금계좌 ' + comma(r.pensionBase) + '원 × ' + r.pensionRate + '%' : ''),
@@ -932,20 +932,20 @@
     row('지방소득세', '결정세액의 10%', comma(r.local) + '원');
     row('기납부세액', '총수입 × 3.3% (소득세 3% + 지방 0.3%)', comma(r.prepaid) + '원', 'sub');
     row(r.diff >= 0 ? '환급액' : '추가납부액', r.diff >= 0 ? '기납부 − 결정세액(지방 포함)' : '결정세액(지방 포함) − 기납부',
-        (r.diff >= 0 ? '' : '−') + comma(money) + '원', 'hl');
+        comma(money) + '원', 'hl');
     $('rRows').innerHTML = rows;
 
     /* 적용 방식 안내 */
     var modeBox = $('rMode');
     modeBox.className = 'warnbox info';
     if (r.simpleOK) {
-      modeBox.textContent = '단순경비율로 계산했습니다. 직전연도 수입이 ' + wonShort(ind.thr).replace(' 원', '') + ' 미만이고 올해 수입이 7,500만 원 미만이면 장부 없이 이 경비율을 쓸 수 있습니다.';
+      modeBox.textContent = '단순경비율로 계산했습니다. 직전연도 수입이 ' + wonShort(ind.thr) + ' 미만이고 올해 수입이 7,500만 원 미만이면 장부 없이 이 경비율을 쓸 수 있습니다.';
     } else if (r.doubleBook) {
       modeBox.className = 'warnbox amber';
       modeBox.textContent = '올해 수입이 7,500만 원 이상이라 복식부기 의무자입니다. 단순경비율을 쓸 수 없어 기준경비율(1/2)로 계산했고, 실제 장부·증빙 경비를 반영하면 세금이 크게 달라집니다. 증빙 있는 사업경비를 입력해 보세요.';
     } else {
       modeBox.className = 'warnbox amber';
-      modeBox.textContent = '직전연도 수입이 기준(' + wonShort(ind.thr).replace(' 원', '') + ')을 넘어 기준경비율로 계산했습니다. 증빙 있는 사업경비를 입력하면 결과가 줄어듭니다. 장부 신고가 유리한지도 확인해 보세요.';
+      modeBox.textContent = '직전연도 수입이 기준(' + wonShort(ind.thr) + ')을 넘어 기준경비율로 계산했습니다. 증빙 있는 사업경비를 입력하면 결과가 줄어듭니다. 장부 신고가 유리한지도 확인해 보세요.';
     }
 
     /* 경고 */
@@ -966,7 +966,7 @@
     for (var i = 0; i < b.rows.length; i++) {
       var rr = b.rows[i];
       bh += '<tr><td>' + bracketLabel(rr.from, rr.to, i === b.rows.length - 1) + '</td><td>'
-        + comma(rr.part) + '원</td><td>' + (rr.rate * 100) + '%</td><td>' + comma(rr.tax) + '원</td></tr>';
+        + comma(rr.part) + '원</td><td>' + (rr.rate / 100) + '%</td><td>' + comma(rr.tax) + '원</td></tr>';
     }
     if (!b.rows.length) bh += '<tr><td>과세표준 없음</td><td>0원</td><td>—</td><td>0원</td></tr>';
     bh += '<tr class="hl"><td>합계 = 산출세액</td><td>' + comma(r.base) + '원</td><td>—</td><td>' + comma(r.tax) + '원</td></tr></tbody>';
